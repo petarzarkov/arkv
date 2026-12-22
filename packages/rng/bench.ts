@@ -265,7 +265,7 @@ function main() {
       ...srVariants.map(([name, rng]) => ({
         label: `seedrandom  · ${name}  + floor`,
         ms: bench(() => {
-          for (let i = 0; i < N; i++) void (Math.floor(rng() * 999) + 1);
+          for (let i = 0; i < N; i++) Math.floor(rng() * 999) + 1;
         }),
       })),
       ...prandFactories.map(([name, mk]) => ({
@@ -392,7 +392,7 @@ function main() {
           for (let i = 0; i < N; i++) {
             const hi = BigInt(Math.floor(rng() * 4294967296));
             const lo = BigInt(Math.floor(rng() * 4294967296));
-            void ((hi << 32n) | lo);
+            (hi << 32n) | lo;
           }
         }),
       })),

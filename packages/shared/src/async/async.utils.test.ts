@@ -23,7 +23,7 @@ describe('retry', () => {
 
   it('throws after exhausting retries', async () => {
     const fn = mock(() => Promise.reject(new Error('always fails')));
-    expect(retry(fn, 2, 0)).rejects.toThrow('always fails');
+    await expect(retry(fn, 2, 0)).rejects.toThrow('always fails');
     expect(fn).toHaveBeenCalledTimes(3); // initial + 2 retries
   });
 });
