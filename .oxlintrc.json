@@ -125,6 +125,7 @@
     {
       "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
+        "no-redeclare": "off",
         "no-var": "error",
         "no-with": "off",
         "prefer-const": "error",
