@@ -71,7 +71,7 @@ function printTable(title: string, rows: Result[]): void {
 }
 
 /** Run fn once for warmup, then return the time of a second run. */
-function bench(fn: () => void): number {
+function bench(fn: () => unknown): number {
   fn();
   const t = performance.now();
   fn();
@@ -265,7 +265,9 @@ function main() {
       ...srVariants.map(([name, rng]) => ({
         label: `seedrandom  · ${name}  + floor`,
         ms: bench(() => {
-          for (let i = 0; i < N; i++) Math.floor(rng() * 999) + 1;
+          let value = 0;
+          for (let i = 0; i < N; i++) value = Math.floor(rng() * 999) + 1;
+          return value;
         }),
       })),
       ...prandFactories.map(([name, mk]) => ({
@@ -389,11 +391,13 @@ function main() {
       ...srVariants.map(([name, rng]) => ({
         label: `seedrandom  · ${name}  (2×32-bit + BigInt)`,
         ms: bench(() => {
+          let value = 0n;
           for (let i = 0; i < N; i++) {
             const hi = BigInt(Math.floor(rng() * 4294967296));
             const lo = BigInt(Math.floor(rng() * 4294967296));
-            (hi << 32n) | lo;
+            value = (hi << 32n) | lo;
           }
+          return value;
         }),
       })),
     ],
